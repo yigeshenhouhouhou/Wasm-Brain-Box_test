@@ -1,0 +1,26 @@
+package local:provider;
+
+interface memory-store {
+    get: func(key: string) -> option<string>;
+    set: func(key: string, value: string);
+
+    get-all: func() -> list<tuple<string, string>>;
+
+    clear: func(key:string);
+}
+
+// 1. 先定义这个接口
+interface llm-gateway {
+    ask-model: func(prompt: string) -> string;
+}
+
+world agent-world {
+    // 宿主直接提供的普通函数
+    import print-log: func(msg: string);
+    
+    // 2. 导入上面定义好的接口
+    import memory-store;
+    import llm-gateway; 
+
+    export run-task: func(task: string) -> string;
+}

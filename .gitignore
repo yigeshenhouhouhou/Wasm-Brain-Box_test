@@ -1,0 +1,7 @@
+cat <<EOF > .gitignore
+target/
+**/*.rs.bk
+.DS_Store
+memory.json
+.env
+EOF
